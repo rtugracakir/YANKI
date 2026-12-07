@@ -6,7 +6,7 @@ Yankı (Turkish for *echo*) turns any phone into a **smart whistle**. A person t
 
 It is a web app (a PWA). Nobody has to install anything from an app store, and after one visit it works completely offline.
 
-**▶ Live demo:** `https://rtugracakir.github.io/yanki/`  
+**▶ Live demo:** `https://rtugracakir.github.io/YANKI/`  
 **▶ Demo video:** `<YouTube link>`
 
 ---

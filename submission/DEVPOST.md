@@ -12,8 +12,8 @@ When the network falls with the buildings, sound still gets through. Yankı turn
 `javascript` `html5` `css3` `web-audio-api` `audioworklet` `web-workers` `service-workers` `pwa` `dsp` `node.js` `github-pages`
 
 ## Try it out (links)
-- Live app: `https://rtugracakir.github.io/yanki/`
-- Source code: `https://github.com/rtugracakir/yanki`
+- Live app: `https://rtugracakir.github.io/YANKI/`
+- Source code: `https://github.com/rtugracakir/YANKI`
 - Demo video: `<YouTube link>`
 
 ---
