@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yankı — offline SOS over sound</title>
+  <meta name="description" content="Yankı turns any phone into a smart whistle: an offline, data-over-sound SOS beacon for people trapped under rubble, and a rescuer mode that decodes and replies.">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a href="#home" class="brand" aria-label="Yankı home">
+      <img src="icons/icon.svg" alt="" width="28" height="28">
+      <span>Yankı</span>
+    </a>
+    <button id="langBtn" class="ghost small" type="button" data-i18n="lang">Türkçe</button>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="view-home" class="view">
+      <p class="tagline" data-i18n="tagline"></p>
+      <p class="lead" data-i18n="home_lead"></p>
+      <div class="tiles">
+        <a class="tile tile-sos" href="#sos"><strong data-i18n="home_sos_t"></strong><span data-i18n="home_sos_d"></span></a>
+        <a class="tile tile-rescue" href="#rescue"><strong data-i18n="home_rescue_t"></strong><span data-i18n="home_rescue_d"></span></a>
+        <a class="tile" href="#profile"><strong data-i18n="home_profile_t"></strong><span data-i18n="home_profile_d"></span></a>
+        <a class="tile" href="#lab"><strong data-i18n="home_lab_t"></strong><span data-i18n="home_lab_d"></span></a>
+      </div>
+      <p id="offlineState" class="muted small-text"></p>
+
+      <h2 data-i18n="how_title"></h2>
+      <figure class="frame-diagram" aria-label="Frame structure">
+        <div class="fd-row">
+          <div class="fd fd-a">1.5 kHz<br><small>160 ms</small></div>
+          <div class="fd fd-b">3.6 kHz<br><small>160 ms</small></div>
+          <div class="fd fd-d">36 × 4-bit tones · 1.8–3.35 kHz<br><small>3.6 s</small></div>
+        </div>
+        <div class="fd-row fd-legend">
+          <span>sync</span><span>sync</span><span>ID · people · injured · crush · blood · conditions · battery · hours · name · CRC-16</span>
+        </div>
+      </figure>
+      <ol class="how">
+        <li data-i18n="how_1"></li>
+        <li data-i18n="how_2"></li>
+        <li data-i18n="how_3"></li>
+        <li data-i18n="how_4"></li>
+      </ol>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" class="view" hidden>
+      <h1 data-i18n="p_title"></h1>
+      <p class="muted" data-i18n="p_lead"></p>
+      <form id="profileForm" class="card form" autocomplete="off">
+        <label><span data-i18n="p_name"></span>
+          <input id="pName" maxlength="20" placeholder="AYŞE">
+        </label>
+        <label><span data-i18n="p_blood"></span>
+          <select id="pBlood"></select>
+        </label>
+        <label><span data-i18n="p_people"></span>
+          <input id="pPeople" type="number" min="1" max="15" value="1" inputmode="numeric">
+        </label>
+        <fieldset>
+          <legend data-i18n="p_conditions"></legend>
+          <div id="pFlags" class="chips"></div>
+        </fieldset>
+        <p class="muted"><span data-i18n="p_id"></span>: <code id="pId"></code></p>
+        <button class="primary" type="submit" data-i18n="p_save"></button>
+        <span id="pSaved" class="ok-text" hidden data-i18n="p_saved"></span>
+      </form>
+      <div class="card">
+        <h3 data-i18n="p_preview"></h3>
+        <p id="pPreview" class="preview"></p>
+      </div>
+    </section>
+
+    <!-- SOS -->
+    <section id="view-sos" class="view sos" hidden>
+      <div id="sosStatus" class="sos-status">
+        <div class="pulse" aria-hidden="true"></div>
+        <div>
+          <div id="sosState" class="sos-state" data-i18n="s_ready"></div>
+          <div id="sosSub" class="muted"></div>
+        </div>
+      </div>
+
+      <div id="ackBanner" class="ack" hidden role="alert">
+        <strong data-i18n="s_heard"></strong>
+        <div id="ackText"></div>
+        <small id="ackTime"></small>
+      </div>
+
+      <div class="card counters">
+        <div class="counter">
+          <span data-i18n="s_people"></span>
+          <div class="stepper"><button type="button" data-step="people" data-d="-1">−</button><output id="cPeople">1</output><button type="button" data-step="people" data-d="1">+</button></div>
+        </div>
+        <div class="counter">
+          <span data-i18n="s_injured"></span>
+          <div class="stepper"><button type="button" data-step="injured" data-d="-1">−</button><output id="cInjured">0</output><button type="button" data-step="injured" data-d="1">+</button></div>
+        </div>
+        <label class="switch danger"><input id="cCrush" type="checkbox"><span data-i18n="s_crush"></span></label>
+        <label class="switch"><input id="oListen" type="checkbox"><span data-i18n="s_listen_opt"></span></label>
+        <label class="switch"><input id="oFlash" type="checkbox"><span data-i18n="s_flash_opt"></span></label>
+      </div>
+
+      <button id="sosBtn" class="sos-btn" type="button" data-i18n="s_start"></button>
+      <p id="sosWarn" class="warn" hidden></p>
+
+      <div class="stats">
+        <div><small data-i18n="s_sent"></small><b id="stSent">0</b></div>
+        <div><small data-i18n="s_batt"></small><b id="stBatt">—</b></div>
+        <div><small data-i18n="s_active"></small><b id="stActive">0:00</b></div>
+      </div>
+
+      <p class="preview small-text" id="sosPreview"></p>
+
+      <details class="card tips">
+        <summary data-i18n="s_tips_t"></summary>
+        <ul>
+          <li data-i18n="s_tip1"></li>
+          <li data-i18n="s_tip2"></li>
+          <li data-i18n="s_tip3"></li>
+          <li data-i18n="s_tip4"></li>
+        </ul>
+      </details>
+      <div id="flash" class="flash" hidden></div>
+    </section>
+
+    <!-- RESCUER -->
+    <section id="view-rescue" class="view" hidden>
+      <h1 data-i18n="r_title"></h1>
+      <button id="rescueBtn" class="primary big" type="button" data-i18n="r_start"></button>
+      <p id="rescueWarn" class="warn" hidden></p>
+
+      <div class="card meter-card">
+        <div class="meter-head">
+          <span data-i18n="r_meter"></span>
+          <span id="meterTrend" class="trend"></span>
+        </div>
+        <div class="meter"><div id="meterBar" class="meter-bar"></div></div>
+        <div class="meter-foot"><span id="meterVal" data-i18n="r_none"></span><span id="meterDb"></span></div>
+        <canvas id="waterfall" class="waterfall" width="600" height="160" aria-label="Live spectrogram"></canvas>
+        <div class="wf-axis"><span>↑ 1.2–4 kHz</span><span>time →</span></div>
+        <p class="muted small-text" data-i18n="r_hint"></p>
+      </div>
+
+      <div class="row-between">
+        <h2><span data-i18n="r_survivors"></span> <span id="survCount" class="badge">0</span></h2>
+      </div>
+      <div class="actions">
+        <button id="replyAll" class="ghost" type="button" data-i18n="r_reply_all"></button>
+        <button id="exportCsv" class="ghost" type="button" data-i18n="r_export"></button>
+        <button id="clearList" class="ghost" type="button" data-i18n="r_clear"></button>
+      </div>
+      <div id="survivors" class="survivors"></div>
+      <p id="survEmpty" class="muted" data-i18n="r_empty"></p>
+    </section>
+
+    <!-- LAB -->
+    <section id="view-lab" class="view" hidden>
+      <h1 data-i18n="l_title"></h1>
+      <p class="muted" data-i18n="l_lead"></p>
+      <div class="card form">
+        <label><span><span data-i18n="l_snr"></span>: <b id="snrVal">-5</b> dB</span>
+          <input id="snr" type="range" min="-14" max="20" step="1" value="-5">
+        </label>
+        <label class="switch"><input id="labReverb" type="checkbox" checked><span data-i18n="l_reverb"></span></label>
+        <label><span><span data-i18n="l_reps"></span>: <b id="repsVal">1</b></span>
+          <input id="reps" type="range" min="1" max="4" step="1" value="1">
+        </label>
+        <div class="actions">
+          <button id="labRun" class="primary" type="button" data-i18n="l_run"></button>
+          <button id="labBench" class="ghost" type="button" data-i18n="l_bench"></button>
+        </div>
+      </div>
+      <div class="card">
+        <small class="muted" data-i18n="l_spec"></small>
+        <canvas id="labSpec" class="waterfall" width="800" height="200"></canvas>
+        <div id="labResult" class="lab-result"></div>
+      </div>
+      <div class="card">
+        <p class="muted" data-i18n="l_two"></p>
+        <div class="actions">
+          <button id="labPlay" class="primary" type="button" data-i18n="l_play"></button>
+          <button id="labPlayAck" class="ghost" type="button" data-i18n="l_play_ack"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="#home" data-tab="home" data-i18n="nav_home"></a>
+    <a href="#sos" data-tab="sos" data-i18n="nav_sos"></a>
+    <a href="#rescue" data-tab="rescue" data-i18n="nav_rescue"></a>
+    <a href="#profile" data-tab="profile" data-i18n="nav_profile"></a>
+    <a href="#lab" data-tab="lab" data-i18n="nav_lab"></a>
+  </nav>
+  <footer class="foot muted small-text" data-i18n="footer"></footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/modem.js"></script>
+  <script src="js/sim.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

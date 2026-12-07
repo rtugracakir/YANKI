@@ -1,0 +1,11 @@
+{
+  "name": "yanki",
+  "version": "1.0.0",
+  "description": "Offline data-over-sound SOS beacon for people trapped under rubble, with a rescuer mode that locates, decodes and replies.",
+  "private": true,
+  "scripts": {
+    "test": "node tests/modem.test.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}
