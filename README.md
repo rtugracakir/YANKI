@@ -113,7 +113,7 @@ tests/                  Node tests and the channel model
 - Automated tests (`npm test`) and an end-to-end browser test with recorded audio
 
 **Incomplete / limitations**
-- Not yet tested under real rubble or with rescue teams; tested in simulation, with recorded audio and phone-to-phone
+- Not yet tested under real rubble or with rescue teams; so far tested in simulation and with recorded audio in a real browser
 - Browsers can pause web apps when the phone is locked, so SOS mode keeps the screen on; true background/lock-screen operation needs a native app
 - On iPhone, silent mode mutes the beacon, and using the microphone at the same time can lower the volume, so "listen for replies" is off by default on iOS
 - Two beacons transmitting at exactly the same moment collide; random timing jitter makes later repeats get through
