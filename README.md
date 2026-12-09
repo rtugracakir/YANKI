@@ -101,6 +101,26 @@ sw.js, manifest.webmanifest   offline + installable
 tests/                  Node tests and the channel model
 ```
 
+## Feature status
+
+**Working now**
+- Emergency card (name, blood type, conditions), stored only on the device
+- SOS beacon: one-button broadcast, live people/injured/pinned controls, battery-aware timing, screen wake lock, optional screen flash
+- Rescuer mode: live spectrogram, signal meter with stronger/weaker trend, decoded survivor cards (crush risk first), coded replies to one survivor or everyone, "rescued" marking, CSV export
+- Two-way messaging: the SOS phone listens between broadcasts and shows rescuer replies
+- Signal lab: one-device simulation with adjustable noise/echo, 20-trial benchmark, play beacon out loud
+- Offline use (service worker), installable PWA, English/Turkish interface
+- Automated tests (`npm test`) and an end-to-end browser test with recorded audio
+
+**Incomplete / limitations**
+- Not yet tested under real rubble or with rescue teams; tested in simulation, with recorded audio and phone-to-phone
+- Browsers can pause web apps when the phone is locked, so SOS mode keeps the screen on; true background/lock-screen operation needs a native app
+- On iPhone, silent mode mutes the beacon, and using the microphone at the same time can lower the volume, so "listen for replies" is off by default on iOS
+- Two beacons transmitting at exactly the same moment collide; random timing jitter makes later repeats get through
+
+**Planned**
+- Forward error correction (Reed–Solomon), a lower-frequency mode for thick concrete, native Android/iOS apps, sharing survivor lists between rescuer phones, field trials with rescue teams
+
 ## Limitations and honest notes
 
 - **This is a prototype, not a certified rescue device.** It has been tested in simulation and with recorded audio, not under real rubble. Field tests with search-and-rescue teams (AFAD, AKUT) are the next step.
@@ -115,4 +135,4 @@ Forward-error correction (Reed–Solomon over GF(16)); native Android/iOS wrappe
 
 ## Credits
 
-Built for the Open Innovation Hackathon by `<your name / team>`. It uses no third-party libraries, only browser standards (Web Audio API, AudioWorklet, Web Workers, Service Worker, Wake Lock, Battery Status). Development was assisted by an AI coding assistant (Claude by Anthropic). MIT licensed.
+Built for the TechArenaX Vibe Coding Challenge (Season 01), Theme 02: Connect Communities by `<your name / team>`. It uses no third-party libraries, only browser standards (Web Audio API, AudioWorklet, Web Workers, Service Worker, Wake Lock, Battery Status). AI tools used: Claude (Anthropic) for code generation and documentation. MIT licensed.
