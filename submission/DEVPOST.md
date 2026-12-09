@@ -14,7 +14,7 @@ When the network falls with the buildings, sound still gets through. Yankı turn
 ## Try it out (links)
 - Live app: `https://rtugracakir.github.io/YANKI/`
 - Source code: `https://github.com/rtugracakir/YANKI`
-- Demo video: `<YouTube link>`
+- Demo video: https://rtugracakir.github.io/YANKI/submission/demo.mp4
 
 ---
 

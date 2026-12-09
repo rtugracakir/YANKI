@@ -2,12 +2,14 @@
 
 > **When the network falls with the buildings, sound still gets through.**
 
+<p align="center"><a href="https://rtugracakir.github.io/YANKI/submission/demo.mp4"><img src="submission/demo.gif" alt="Yankı demo: the rescuer phone decodes a trapped person's card with a crush-risk warning" width="800"></a></p>
+
+**▶ Live demo:** [rtugracakir.github.io/YANKI](https://rtugracakir.github.io/YANKI/)  
+**▶ Demo video (1:48):** [watch](https://rtugracakir.github.io/YANKI/submission/demo.mp4) · [download](submission/demo.mp4)
+
 Yankı (Turkish for *echo*) turns any phone into a **smart whistle**. A person trapped under rubble taps one button and their phone broadcasts a short burst of tones. The tones carry **who they are, how many people are with them, injuries, crush risk, blood type, medical conditions, phone battery and hours trapped**. A rescuer's phone **decodes it with no cellular network, Wi-Fi or internet**, shows how strong the signal is so the rescuer can walk toward it, and can **answer back** ("We hear you — knock 3 times").
 
 It is a web app (a PWA). Nobody has to install anything from an app store, and after one visit it works completely offline.
-
-**▶ Live demo:** `https://rtugracakir.github.io/YANKI/`  
-**▶ Demo video:** `<YouTube link>`
 
 ---
 
