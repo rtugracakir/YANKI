@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yankı | Enkaz altından sesle, internetsiz SOS</title>
+  <meta name="description" content="Enkaz altındaki telefon, sağlık kartınızı sesle yayınlar; kurtarıcının telefonu internetsiz çözer ve cevap verir. Tarayıcıda çalışır, ücretsiz ve açık kaynak.">
+  <link rel="canonical" href="https://rtugracakir.github.io/YANKI/yeni/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yankı">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Yankı | Enkaz altından sesle, internetsiz SOS">
+  <meta property="og:description" content="Enkaz altındaki telefon, sağlık kartınızı sesle yayınlar; kurtarıcının telefonu internetsiz çözer ve cevap verir. Tarayıcıda çalışır, ücretsiz ve açık kaynak.">
+  <meta property="og:url" content="https://rtugracakir.github.io/YANKI/yeni/">
+  <meta property="og:image" content="https://rtugracakir.github.io/YANKI/yeni/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Yankı", "alternateName": "Yankı – sesle SOS", "url": "https://rtugracakir.github.io/YANKI/yeni/", "description": "Enkaz altındaki telefon, sağlık kartınızı sesle yayınlar; kurtarıcının telefonu internetsiz çözer ve cevap verir. Tarayıcıda çalışır, ücretsiz ve açık kaynak.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android, iOS, Windows, macOS, Linux", "browserRequirements": "JavaScript, Web Audio", "inLanguage": ["tr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}</script>
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a href="#home" class="brand" aria-label="Yankı home">
+      <img src="icons/icon.svg" alt="" width="28" height="28">
+      <span>Yankı</span>
+    </a>
+    <button id="langBtn" class="ghost small" type="button" data-i18n="lang">English</button>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="view-home" class="view">
+      <h1 class="tagline" data-i18n="tagline">Enkaz altındakiler için sesle çalışan, internetsiz SOS.</h1>
+      <p class="lead" data-i18n="home_lead">Binalar yıkıldığında baz istasyonları ve elektrik de çoğu zaman gider. Yankı her telefonu akıllı bir düdüğe çevirir: kim olduğunuzu ve neye ihtiyacınız olduğunu sesle yayınlar, kurtarıcının telefonu bu sesi çözer. Şebeke, internet ya da uygulama mağazası gerekmez.</p>
+      <div class="tiles">
+        <a class="tile tile-sos" href="#sos"><strong data-i18n="home_sos_t">Enkaz altındayım</strong><span data-i18n="home_sos_d">Sağlık kartınızla birlikte SOS sinyali yayınlayın.</span></a>
+        <a class="tile tile-rescue" href="#rescue"><strong data-i18n="home_rescue_t">Kurtarıcıyım</strong><span data-i18n="home_rescue_d">Dinleyin, yerini bulun, cevap verin.</span></a>
+        <a class="tile" href="#profile"><strong data-i18n="home_profile_t">Kartımı hazırla</strong><span data-i18n="home_profile_d">İhtiyacınız olmadan önce, bugün doldurun.</span></a>
+        <a class="tile" href="#lab"><strong data-i18n="home_lab_t">Tek cihazda dene</strong><span data-i18n="home_lab_d">Enkaz, gürültü ve yankıyı simüle edin.</span></a>
+      </div>
+      <a id="getApp" class="tile get-app" href="Yanki.apk" download hidden><strong data-i18n="dl_t">Android uygulaması (deneme sürümü)</strong><span data-i18n="dl_d">Ekran kilitliyken de çalışması için. APK dosyasını indirin.</span></a>
+      <p id="offlineState" class="muted small-text"></p>
+
+      <h2 data-i18n="how_title">Nasıl çalışır?</h2>
+      <figure class="frame-diagram" aria-label="Frame structure">
+        <div class="fd-row">
+          <div class="fd fd-a">sync<br><small>1 s</small></div>
+          <div class="fd fd-d">57 × 2 × 4 bit<br><small>0.75–1.95 kHz + 1.95–3.15 kHz · 5.7 s</small></div>
+        </div>
+        <div class="fd-row fd-legend">
+          <span></span><span>ID · people · injured · crush · blood · conditions · battery · hours · last touch · name · CRC-16 + error correction</span>
+        </div>
+      </figure>
+      <ol class="how">
+        <li data-i18n="how_1">Telefonunuz yaklaşık 7 saniyelik bir ton dizisi çalar. Aynı anda iki ton verir: biri pes (0,75–1,95 kHz), biri tiz (1,95–3,15 kHz). Beton önce tiz sesi yuttuğu için her mesaj ikisine birden dağıtılır.</li>
+        <li data-i18n="how_2">Tonlar kim olduğunuzu, yanınızda kaç kişi olduğunu, yaralıları, ezilme riskini, kan grubunu, hastalıkları, pili ve kaç saattir mahsur kaldığınızı taşır. Hata düzeltme bozulan yerleri onarır, sağlama toplamı onarılamayanı eler.</li>
+        <li data-i18n="how_3">Kurtarıcının telefonu dinler, size yaklaşmak için sinyal gücünü gösterir, kartınızı çözer ve telefonunuzun ekranında görünen kısa kodlu bir cevap gönderebilir.</li>
+        <li data-i18n="how_4">Sinyal zayıf mı? Tekrarlar birleştirilir; böylece zayıf sinyaller zamanla okunur hâle gelir.</li>
+        <li data-i18n="how_5">Sesiniz yukarı ulaşmıyor mu? Sizi duyan diğer enkaz altı telefonlar kartınızı telefondan telefona, en fazla üç kez aktarır. Cevap da aynı yoldan geri gelir.</li>
+        <li data-i18n="how_6">Telefon arada bir uyanık olup olmadığınızı sorar. Kurtarıcı, telefona en son ne zaman dokunduğunuzu görür.</li>
+        <li data-i18n="how_7">Telefonlar aynı sesle enkazı da ölçer: sesin iki telefon arasındaki yol süresi mesafeyi verir. Ses engellerin etrafından dolaşır, düz çizgi genelde daha kısadır.</li>
+        <li data-i18n="how_8">Her mesajın yankısı enkazın parmak izi gibidir. Bu iz değişir ve öyle kalırsa kurtarıcıya enkazın kaymış olabileceği bildirilir.</li>
+      </ol>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" class="view" hidden>
+      <h1 data-i18n="p_title">Acil durum kartım</h1>
+      <p class="muted" data-i18n="p_lead">Yalnızca bu telefonda saklanır. Sadece SOS açıkken yayınlanır.</p>
+      <form id="profileForm" class="card form" autocomplete="off">
+        <label><span data-i18n="p_name">Ad (isteğe bağlı, en fazla 12 harf; yakındaki herkes duyabilir)</span>
+          <input id="pName" maxlength="20" placeholder="AYŞE">
+        </label>
+        <label><span data-i18n="p_blood">Kan grubu</span>
+          <select id="pBlood"></select>
+        </label>
+        <label><span data-i18n="p_people">Benimle yaşayan kişi sayısı</span>
+          <input id="pPeople" type="number" min="1" max="15" value="1" inputmode="numeric">
+        </label>
+        <fieldset>
+          <legend data-i18n="p_conditions">Sağlık durumları</legend>
+          <div id="pFlags" class="chips"></div>
+        </fieldset>
+        <p class="muted"><span data-i18n="p_id">Sinyal kimliği</span>: <code id="pId"></code></p>
+        <button class="primary" type="submit" data-i18n="p_save">Kartı kaydet</button>
+        <span id="pSaved" class="ok-text" hidden data-i18n="p_saved">Kaydedildi</span>
+      </form>
+      <div class="card">
+        <h3 data-i18n="p_preview">Yayın önizlemesi</h3>
+        <p id="pPreview" class="preview"></p>
+      </div>
+    </section>
+
+    <!-- SOS -->
+    <section id="view-sos" class="view sos" hidden>
+      <div id="sosStatus" class="sos-status">
+        <div class="pulse" aria-hidden="true"></div>
+        <div>
+          <div id="sosState" class="sos-state" data-i18n="s_ready">Hazır</div>
+          <div id="sosSub" class="muted"></div>
+        </div>
+      </div>
+
+      <div id="ackBanner" class="ack" hidden role="alert">
+        <strong data-i18n="s_heard">Kurtarıcılar sizi duydu</strong>
+        <div id="ackText"></div>
+        <small id="ackTime"></small>
+      </div>
+
+      <button id="awake" class="awake" type="button" hidden data-i18n="s_awake">Uyanık mısınız? Buraya dokunun</button>
+      <p id="relayInfo" class="relay-info" hidden></p>
+
+      <div class="card counters">
+        <div class="counter">
+          <span data-i18n="s_people">Buradaki kişi</span>
+          <div class="stepper"><button type="button" data-step="people" data-d="-1">−</button><output id="cPeople">1</output><button type="button" data-step="people" data-d="1">+</button></div>
+        </div>
+        <div class="counter">
+          <span data-i18n="s_injured">Yaralı</span>
+          <div class="stepper"><button type="button" data-step="injured" data-d="-1">−</button><output id="cInjured">0</output><button type="button" data-step="injured" data-d="1">+</button></div>
+        </div>
+        <label class="switch danger"><input id="cCrush" type="checkbox"><span data-i18n="s_crush">Enkaz altında sıkışan biri var</span></label>
+        <label class="switch"><input id="oListen" type="checkbox"><span data-i18n="s_listen_opt">Kurtarıcı cevaplarını dinle</span></label>
+        <label class="switch"><input id="oRelay" type="checkbox"><span data-i18n="s_relay_opt">Diğer enkaz altı telefonların kartını aktar</span></label>
+        <label class="switch"><input id="oFlash" type="checkbox"><span data-i18n="s_flash_opt">Yayın sırasında ekranı yak</span></label>
+      </div>
+
+      <button id="sosBtn" class="sos-btn" type="button" data-i18n="s_start">SOS başlat</button>
+      <p id="sosWarn" class="warn" hidden></p>
+
+      <div class="stats">
+        <div><small data-i18n="s_sent">Yayın</small><b id="stSent">0</b></div>
+        <div><small data-i18n="s_batt">Pil</small><b id="stBatt">—</b></div>
+        <div><small data-i18n="s_active">Süre</small><b id="stActive">0:00</b></div>
+      </div>
+
+      <p class="preview small-text" id="sosPreview"></p>
+
+      <details class="card tips">
+        <summary data-i18n="s_tips_t">Beklerken</summary>
+        <ul>
+          <li data-i18n="s_tip1">Medya sesini sonuna kadar açın. iPhone’da sessiz modu kapatın.</li>
+          <li data-i18n="s_tip2">Telefonun hoparlörünü vücudunuza değil, boşluğa doğru tutun.</li>
+          <li data-i18n="s_tip3">Enerjinizi koruyun: sürekli bağırmayın. Borulara ya da duvara 3 kez vurun.</li>
+          <li data-i18n="s_tip4">Toza karşı ağzınızı ve burnunuzu bir bezle kapatın.</li>
+        </ul>
+      </details>
+      <div id="flash" class="flash" hidden></div>
+    </section>
+
+    <!-- RESCUER -->
+    <section id="view-rescue" class="view" hidden>
+      <h1 data-i18n="r_title">Kurtarıcı modu</h1>
+      <button id="rescueBtn" class="primary big" type="button" data-i18n="r_start">Dinlemeyi başlat</button>
+      <p id="rescueWarn" class="warn" hidden></p>
+      <div id="shiftAlarm" class="shift" hidden role="alert">
+        <strong data-i18n="m_shift">ENKAZ KAYMIŞ OLABİLİR</strong>
+        <div id="shiftText"></div>
+        <small id="shiftTime"></small>
+        <button id="shiftOk" type="button" data-i18n="m_ok">Gördüm</button>
+      </div>
+      <div id="mapCard" class="card" hidden>
+        <h3 data-i18n="m_title">Enkaz haritası</h3>
+        <svg id="rubbleMap" class="rubble" viewBox="0 0 360 200" role="img" aria-label="map"></svg>
+        <p class="muted small-text" data-i18n="m_note">Yukarıdan aşağıya sıra, kartın kaç telefondan geçtiğini gösterir; ölçülmüş derinlik değildir. Mesafeler sesin izlediği yol boyuncadır, düz çizgi genelde daha kısadır.</p>
+      </div>
+
+      <div class="card meter-card">
+        <div class="meter-head">
+          <span data-i18n="r_meter">Sinyal gücü</span>
+          <span id="meterTrend" class="trend"></span>
+        </div>
+        <div class="meter"><div id="meterBar" class="meter-bar"></div></div>
+        <div class="meter-foot"><span id="meterVal" data-i18n="r_none">Sinyal yok</span><span id="meterDb"></span></div>
+        <canvas id="waterfall" class="waterfall" width="600" height="160" aria-label="Live spectrogram"></canvas>
+        <div class="wf-axis"><span>↑ 0.6–3.4 kHz</span><span>time →</span></div>
+        <p class="muted small-text" data-i18n="r_hint">Sessizlik isteyin. Yavaş hareket edin ve durun; telefona yaklaştıkça çubuk büyür.</p>
+      </div>
+
+      <div class="row-between">
+        <h2><span data-i18n="r_survivors">Duyulan kişiler</span> <span id="survCount" class="badge">0</span></h2>
+      </div>
+      <div class="actions">
+        <button id="replyAll" class="ghost" type="button" data-i18n="r_reply_all">Herkese: sizi duyuyoruz</button>
+        <button id="exportCsv" class="ghost" type="button" data-i18n="r_export">CSV dışa aktar</button>
+        <button id="clearList" class="ghost" type="button" data-i18n="r_clear">Listeyi temizle</button>
+      </div>
+      <div id="survivors" class="survivors"></div>
+      <p id="survEmpty" class="muted" data-i18n="r_empty">Henüz kimse çözülmedi. Sinyaller 10–50 saniyede bir tekrarlanır.</p>
+    </section>
+
+    <!-- LAB -->
+    <section id="view-lab" class="view" hidden>
+      <h1 data-i18n="l_title">Sinyal laboratuvarı</h1>
+      <p class="muted" data-i18n="l_lead">Gerçek çözücüyü simüle edilmiş bir göçük odasında çalıştırın: yankılar, 44,1↔48 kHz hoparlör/mikrofon farkı ve gürültü. Hiçbir ses çalınmaz; her şey bellekte olur.</p>
+      <div class="card form">
+        <label><span><span data-i18n="l_snr">Gürültü seviyesi (SNR)</span>: <b id="snrVal">-5</b> dB</span>
+          <input id="snr" type="range" min="-14" max="20" step="1" value="-5">
+        </label>
+        <label class="switch"><input id="labReverb" type="checkbox" checked><span data-i18n="l_reverb">Yankı (göçük oda)</span></label>
+        <label class="switch"><input id="labMuffle" type="checkbox" checked><span data-i18n="l_muffle">Kalın beton (tiz sesi yutar)</span></label>
+        <label><span><span data-i18n="l_reps">Tekrar</span>: <b id="repsVal">1</b></span>
+          <input id="reps" type="range" min="1" max="4" step="1" value="1">
+        </label>
+        <div class="actions">
+          <button id="labRun" class="primary" type="button" data-i18n="l_run">Simüle et</button>
+          <button id="labBench" class="ghost" type="button" data-i18n="l_bench">20 deneme çalıştır</button>
+        </div>
+      </div>
+      <div class="card">
+        <small class="muted" data-i18n="l_spec">Mikrofonun duyacağı sesin spektrogramı</small>
+        <canvas id="labSpec" class="waterfall" width="800" height="200"></canvas>
+        <div id="labResult" class="lab-result"></div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="c_title">Telefondan telefona zincir</h3>
+        <p class="muted" data-i18n="c_lead">En dipteki telefon kurtarıcının menzili dışında. Her telefon alttakini çözüp yukarı aktarır. Yukarıda seçtiğiniz gürültü, yankı ve beton her adımda uygulanır.</p>
+        <div id="chain" class="chain">
+          <div class="node"><b>📱</b><small data-i18n="c_n0">Ayşe, en dipte</small></div>
+          <div class="node"><b>📱</b><small data-i18n="c_n1">2. telefon</small></div>
+          <div class="node"><b>📱</b><small data-i18n="c_n2">3. telefon</small></div>
+          <div class="node"><b>⛑️</b><small data-i18n="c_n3">Kurtarıcı</small></div>
+        </div>
+        <div class="actions"><button id="chainRun" class="primary" type="button" data-i18n="c_run">Zincirden yukarı gönder</button></div>
+        <div id="chainResult" class="lab-result"></div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="d_title">Enkaz kayması</h3>
+        <p class="muted" data-i18n="d_lead">Bir telefon yedi mesaj gönderir. Dördüncüden sonra molozun üçte biri 20–60 cm oynar. Çubuk, yankı izinin ne kadar aynı kaldığını gösterir.</p>
+        <div class="actions"><button id="shiftRun" class="primary" type="button" data-i18n="d_run">Enkazı kaydır</button></div>
+        <div id="shiftResult" class="lab-result"></div>
+      </div>
+      <div class="card">
+        <p class="muted" data-i18n="l_two">İki cihaz mı var? Birinde Kurtarıcı modunu açın, diğerinde “Sinyali hoparlörden çal”a basın.</p>
+        <div class="actions">
+          <button id="labPlay" class="primary" type="button" data-i18n="l_play">Sinyali hoparlörden çal</button>
+          <button id="labPlayAck" class="ghost" type="button" data-i18n="l_play_ack">Cevap çal</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="#home" data-tab="home" data-i18n="nav_home">Ana sayfa</a>
+    <a href="#sos" data-tab="sos" data-i18n="nav_sos">SOS</a>
+    <a href="#rescue" data-tab="rescue" data-i18n="nav_rescue">Kurtarıcı</a>
+    <a href="#profile" data-tab="profile" data-i18n="nav_profile">Kartım</a>
+    <a href="#lab" data-tab="lab" data-i18n="nav_lab">Laboratuvar</a>
+  </nav>
+  <footer class="foot muted small-text" data-i18n="footer">Prototiptir — sertifikalı bir acil durum cihazı değildir. Mümkünse her zaman 112’yi arayın.</footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/modem.js"></script>
+  <script src="js/mapper.js"></script>
+  <script src="js/relay.js"></script>
+  <script src="js/sim.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
